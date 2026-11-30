@@ -13,26 +13,29 @@ Lee este archivo antes de cambiar código, textos o diseño. Si cambias una deci
 
 ## Datos del evento 2027: una sola fuente
 
-Todo vive en `event2027` y `sponsorTiers` dentro de `src/data/event.ts`. **Nunca escribas fechas, cupos, URLs ni estados directo en un componente.**
+Todo vive en `event2027`, `sponsorTiers`, `sponsorBenefitGroups` y `sponsorNotes` dentro de `src/data/event.ts`. **Nunca escribas fechas, cupos, URLs ni estados directo en un componente.**
 
 - Viernes **3 de septiembre de 2027**, **un solo día**, de 8:00 a 18:00, en el **Centro de Extensión UC** (Alameda 390).
 - **Zona horaria: UTC−4.** El horario de verano de Chile empieza el 4–5 de septiembre de 2027, así que el 3 de septiembre todavía rige UTC−4. Esto aplica a `startsAt`, a `public/devopsdays-santiago-2027.ics` y al JSON-LD de `index.html`. Si cambia la fecha, actualiza los tres.
-- **Entradas: gratuitas, por postulación, 700 cupos.** El equipo organizador aprueba a quién se le da entrada.
-- **CFP:** todavía sin fecha de apertura.
-- **Patrocinio:** 3 Platinum, 6 Gold, 4 Silver y 6 "Comunidades y Training". Aún no hay sponsors confirmados. Los precios y el resto de los beneficios se publicarán más adelante; por ahora solo se muestran el stand, la visibilidad y la publicidad.
+- **Entradas: gratuitas, por postulación, 700 cupos.** El equipo organizador aprueba a quién se le da entrada. **Mientras el proceso no esté definido, `ticketsVisible: false` oculta el CTA de entradas del navbar y la sección de entradas de la portada.** El hero ya no muestra la entrada gratis.
+- **CFP:** abre el **1 de enero de 2027** y cierra el **1 de agosto de 2027** (`cfpOpens`, `cfpCloses`). Se postula en Sessionize (`cfpUrl`).
+- **Patrocinio:** 3 Platinum, 6 Gold, 4 Silver y 6 "Comunidades y Training". Aún no hay sponsors confirmados. `/patrocinio` muestra la tabla comparativa de Platinum, Gold y Silver (precio regular, Early Bird y beneficios, en CLP) generada desde `sponsorTiers` y `sponsorBenefitGroups`. "Comunidades y Training" no tiene precio publicado y aparece como tarjeta aparte.
+- **"Quiero ser sponsor"** (`SponsorCta`) lleva a `sponsorFormUrl`. Hoy es `/contacto?asunto=Patrocinio`, que preselecciona el asunto. Cuando exista un formulario externo de registro, cambia solo esa URL: las URLs externas abren en otra pestaña.
 - **Video resumen 2026:** YouTube `a69mWcLuZEs`. Canal: https://www.youtube.com/@DevOpsDaysSantiago
 
 ### Cambiar de estado (una línea en `event2027`)
 
 | Cuando... | Cambia | Efecto |
 |---|---|---|
-| Abre la postulación a entradas | `tickets: "open"` y completa `ticketsApplyUrl`, `ticketsRulesUrl` | El hero, el navbar y la sección de entradas muestran "Postular" y "Ver bases" |
+| Se define el proceso de entradas | `ticketsVisible: true` | Vuelven el CTA de entradas del navbar y la sección de entradas de la portada |
+| Abre la postulación a entradas | `tickets: "open"` y completa `ticketsApplyUrl`, `ticketsRulesUrl` | El navbar y la sección de entradas muestran "Postular" y "Ver bases" |
 | Cierra la postulación | `tickets: "closed"` | Botón "Postulaciones cerradas" |
-| Abre o cierra el CFP | `cfp: "open"` / `"closed"` y completa `cfpUrl` | Cambia la sección CFP |
+| Abre o cierra el CFP | `cfp: "open"` / `"closed"` | El botón del hero (`CfpCta`) y la sección CFP pasan a "Postula tu charla" o "CFP cerrado" |
+| Hay formulario de registro de sponsors | `sponsorFormUrl` | Todos los botones "Quiero ser sponsor" |
 | Hay agenda o speakers | Llena `agendaItems` / `speakers` | Desaparecen los 🔒 del menú y el estado "Nivel bloqueado" |
 | Se confirma un sponsor | Aún no existe ese camino. Agrega logos a `sponsorTiers` y renderízalos antes de los espacios vacíos en `SponsorsSection` | — |
 
-Mientras un estado sea `"soon"`, el CTA es **"Avísame"** (`NotifyDialog`). Envía el correo con el `contact.php` existente, con el asunto "Avísame 2027 – Postulación entradas", así que cada inscripción llega como un correo al buzón de contacto y no a una lista. Si el volumen crece, migra a un formulario o una lista de correo.
+Mientras un estado sea `"soon"`, el CTA es **"Avísame"** (`NotifyDialog`, con `topic="tickets"` o `topic="cfp"`). Envía el correo con el `contact.php` existente, con el asunto "Avísame 2027 – Postulación entradas" o "Avísame 2027 – Apertura CFP", así que cada inscripción llega como un correo al buzón de contacto y no a una lista. Si el volumen crece, migra a un formulario o una lista de correo.
 
 ## Reglas de copyright (obligatorias)
 
@@ -46,6 +49,7 @@ El tema está inspirado en juegos de plataformas, **sin referencias directas a N
   - la "M" roja, azul y amarilla
 - **Permitido** (son tropos genéricos o vienen de nuestros assets): islas flotantes, bloques `{ }` y de engranaje, monedas con estrella, letreros de madera, "Niveles", "Mundo Santiago", "Desbloquea", "Nivel bloqueado".
 - **Mascota:** solo la Shiba con **polera a rayas** (`design/2027/mascot-thumbsup.jpg` y la escena del hero). Existió una versión de polera roja sentada que **se descartó y se sacó del repo**, porque se parece demasiado a la vestimenta característica de Mario. No la reintroduzcas.
+- Las piezas gráficas que llegan como imagen (por ejemplo, la tabla de niveles de sponsorship) se pasan a HTML **sin** los elementos prohibidos, aunque la imagen original los tenga.
 - **Elementos chilenos que sí suman:** copihue, empanadas, mote con huesillo, teleférico, cordillera, Costanera Center, bandera.
 
 ## Sistema de diseño
@@ -70,12 +74,12 @@ El tema está inspirado en juegos de plataformas, **sin referencias directas a N
 
 ## Estructura de la portada (orden promocional, no lo cambies sin motivo)
 
-1. Hero, con la entrada gratis visible y los CTA arriba del pliegue en 1440×900
+1. Hero, con "Quiero ser sponsor" y "Avísame cuando se abra el CFP" arriba del pliegue en 1440×900
 2. Cuenta regresiva
 3. Mundo Santiago
 4. Revive 2026, la única sección de video, con `youtube-nocookie` y `loading="lazy"`
 5. Cómo se juega
-6. Entradas
+6. Entradas (oculta mientras `ticketsVisible` sea `false`)
 7. CFP
 8. Aliados
 9. Preguntas frecuentes
@@ -117,9 +121,9 @@ En las preguntas frecuentes, **no inventes respuestas**. Lo no confirmado dice "
 - Para probar estados `"open"`, pasa `status` por prop. Las URLs de formularios se asignan en `beforeAll` sobre `event2027`, porque un `<a href="">` no cuenta como enlace.
 - `Countdown` exporta `timeLeft()`, una función pura, para testearla.
 
-## Pendientes de la organización (al 27-11-2026)
+## Pendientes de la organización (al 30-11-2026)
 
 - Respuestas a las preguntas frecuentes: quién puede postular, lista de espera, idioma y comida.
-- URLs del formulario de postulación, de las bases y del CFP, y sus fechas de apertura.
-- Precios y beneficios completos de cada nivel de patrocinio.
+- Cómo será el proceso de entradas (por eso están ocultas), y las URLs del formulario de postulación y de las bases.
+- URL del formulario de registro de sponsors y el valor de "Comunidades y Training".
 - Confirmar si los correos de "Avísame" pueden seguir llegando al buzón de contacto.
