@@ -1,150 +1,177 @@
-import { motion } from "framer-motion";
-import { Check, Rocket, Star, Gem, HeartHandshake } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
+import SponsorCta from "@/components/SponsorCta";
+import {
+  sponsorBenefitGroups,
+  sponsorNotes,
+  sponsorTiers,
+  type BenefitValue,
+  type PaidSponsorTierId,
+  type SponsorTier,
+} from "@/data/event";
 
-const levels = [
-  {
-    icon: Rocket,
-    name: "Platinum 🪐",
-    price: "$8.000.000 CLP (~$8.920 USD)",
-    color: "border-border",
-    highlight: true,
-    soldOut: true,
-    benefits: [
-      "Stand 4x2 mtrs tipo isla",
-      "Mucha más visibilidad",
-      "20 mins de charla en escenario principal",
-      "Participación en Panel de Expertos",
-      "Publicidad especial en redes sociales y página web",
-      "10 Entradas normales",
-      "5 Entradas VIP",
-      "8 Entradas al After Office",
-      "2 Estacionamientos",
-    ],
-  },
-  {
-    icon: Star,
-    name: "Gold 🌎",
-    price: "$5.000.000 CLP (~$5.575 USD)",
-    color: "border-border",
-    soldOut: true,
-    benefits: [
-      "Stand 3x2 mtrs",
-      "Mayor visibilidad",
-      "5 mins en escenario principal",
-      "Publicidad en redes sociales y página web",
-      "10 Entradas normales",
-      "4 Entradas al After Office",
-      "1 Estacionamiento",
-    ],
-  },
-  {
-    icon: Gem,
-    name: "Silver 🌙",
-    price: "$3.000.000 CLP (~$3.345 USD)",
-    color: "border-border",
-    soldOut: true,
-    benefits: [
-      "Stand 2x2 mtrs",
-      "Publicidad en redes sociales y página web",
-      "5 Entradas normales",
-      "2 Entradas al After Office",
-      "1 Estacionamiento",
-    ],
-  },
-  {
-    icon: HeartHandshake,
-    name: "Colaboraciones y Comunidades",
-    price: "Convocatoria abierta",
-    color: "border-border",
-    soldOut: true,
-    benefits: [
-      "Espacio para comunidades, media partners y colaboraciones",
-      "Presencia en redes sociales y página web",
-      "Articulación con la comunidad DevOpsDays Santiago",
-    ],
-    // ctaLabel: "Participa en colaboraciones y comunidades",
-    // ctaHref: "https://forms.gle/PbDnyLSq1LdD8XPL6",
-  },
-];
+const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
+
+const paidTiers = sponsorTiers.filter((tier): tier is SponsorTier & { id: PaidSponsorTierId } => tier.id !== "comunidad");
+const communityTier = sponsorTiers.find((tier) => tier.id === "comunidad");
+
+const tierHeader: Record<PaidSponsorTierId, string> = {
+  platinum: "bg-land-sky/40",
+  gold: "bg-land-coin",
+  silver: "bg-slate-200",
+};
+
+const Value = ({ value }: { value: BenefitValue }) => {
+  if (value === true) {
+    return (
+      <>
+        <Check className="mx-auto h-5 w-5 text-land-grass" strokeWidth={3} aria-hidden="true" />
+        <span className="sr-only">Incluido</span>
+      </>
+    );
+  }
+  if (value === false) {
+    return (
+      <>
+        <span aria-hidden="true" className="text-muted-foreground">
+          —
+        </span>
+        <span className="sr-only">No incluido</span>
+      </>
+    );
+  }
+  return <>{value}</>;
+};
+
+const rowClass = "border-t border-land-navy/10 odd:bg-white even:bg-land-sky/5";
+const labelCell = "sticky left-0 bg-white px-4 py-2.5 text-left font-semibold";
+const valueCell = "px-4 py-2.5 text-center font-semibold";
 
 const SponsorshipPage = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
-    <div className="pt-24 pb-20">
+    <main className="pb-20 pt-28">
       <div className="container mx-auto px-4">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold uppercase tracking-widest border border-accent/30">
-            Patrocinio
-          </span>
-          <h1 className="text-4xl md:text-6xl font-black text-foreground mt-4 mb-4">
-            Niveles de <span className="text-gradient-space">Patrocinio</span>
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Impulsa tu marca junto a la comunidad DevOps más grande de Chile. Elige el nivel que mejor se adapte a tu organización.
-          </p>
-        </motion.div>
+        <PageHeader eyebrow="Patrocinio" title={<>Niveles de <span className="text-land-red">Sponsorship</span></>}>
+          Compara los beneficios y elige el nivel de participación para tu marca en DevOpsDays Santiago 2027.
+        </PageHeader>
 
-        <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
-          {levels.map((level, i) => (
-            <motion.div
-              key={level.name}
-              className={`relative overflow-hidden w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] max-w-sm rounded-2xl p-6 border flex flex-col ${level.color} ${
-                level.highlight ? "bg-accent/5 glow-sky" : "bg-card/60"
-              }`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
-              {"soldOut" in level && level.soldOut && (
-                <span className="absolute top-6 -right-12 w-44 rotate-45 bg-destructive py-1 text-center text-sm font-black tracking-widest text-destructive-foreground shadow-lg">
-                  SOLD OUT!
-                </span>
-              )}
-              {"remaining" in level && (
-                <span className="absolute top-4 right-4 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-black tracking-wide text-amber-300">
-                  {level.remaining} CUPO DISPONIBLE
-                </span>
-              )}
-              <level.icon className={`w-10 h-10 mb-4 ${level.highlight ? "text-accent" : "text-muted-foreground"}`} />
-              <p className="text-3xl font-black text-foreground mb-1">{level.name}</p>
-              <h3 className="text-xl font-bold text-foreground mb-6">{level.price}</h3>
-              <ul className="space-y-3 flex-1 mb-6">
-                {level.benefits.map((b) => (
-                  <li key={b} className="text-sm text-muted-foreground flex items-start gap-2">
-                    <Check className="w-4 h-4 text-accent mt-0.5 shrink-0" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              {"ctaLabel" in level && (
-                <a
-                  href={level.ctaHref}
-                  className="inline-flex items-center justify-center px-4 py-3 rounded-xl font-bold bg-muted text-foreground hover:bg-accent hover:text-accent-foreground transition-all text-sm text-center"
-                >
-                  {level.ctaLabel}
-                </a>
-              )}
-            </motion.div>
+        <div className="mb-10 flex justify-center">
+          <SponsorCta />
+        </div>
+
+        <p className="mb-3 text-center text-sm font-semibold text-muted-foreground sm:hidden">
+          Desliza la tabla hacia el lado para ver todos los niveles →
+        </p>
+        <div className="reveal toy mx-auto max-w-5xl overflow-hidden bg-card">
+          {/* `relative` keeps the absolutely positioned sr-only labels inside the scroll container. */}
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[680px] border-collapse text-sm sm:text-base">
+              <caption className="sr-only">Comparación de beneficios por nivel de sponsorship</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="sticky left-0 bg-land-navy px-4 py-4 text-left font-display text-xl text-white">
+                    Beneficios
+                  </th>
+                  {paidTiers.map((tier) => (
+                    <th key={tier.id} scope="col" className={`${tierHeader[tier.id]} px-4 py-4 font-display text-xl text-land-navy`}>
+                      <span aria-hidden="true">{tier.emoji}</span> {tier.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className={rowClass}>
+                  <th scope="row" className={labelCell}>
+                    Cupos disponibles
+                  </th>
+                  {paidTiers.map((tier) => (
+                    <td key={tier.id} className={valueCell}>
+                      {tier.slots}
+                    </td>
+                  ))}
+                </tr>
+                <tr className={rowClass}>
+                  <th scope="row" className={labelCell}>
+                    Inversión regular
+                  </th>
+                  {paidTiers.map((tier) => (
+                    <td key={tier.id} className={valueCell}>
+                      {tier.price ? clp.format(tier.price) : "Pronto"}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="border-t border-land-navy/10 bg-[#ffe8b0]">
+                  <th scope="row" className="sticky left-0 bg-[#ffe8b0] px-4 py-3 text-left font-display text-lg font-extrabold">
+                    Early Bird
+                  </th>
+                  {paidTiers.map((tier) => (
+                    <td key={tier.id} className="px-4 py-3 text-center font-display text-lg font-extrabold">
+                      {tier.earlyBirdPrice ? clp.format(tier.earlyBirdPrice) : "Pronto"}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+              {sponsorBenefitGroups.map((group) => (
+                <tbody key={group.title}>
+                  <tr>
+                    <th
+                      scope="colgroup"
+                      colSpan={paidTiers.length + 1}
+                      className="bg-land-navy px-4 py-2.5 text-left text-sm font-extrabold uppercase tracking-wider text-white"
+                    >
+                      {group.title}
+                    </th>
+                  </tr>
+                  {group.rows.map((row) => (
+                    <tr key={row.label} className={rowClass}>
+                      <th scope="row" className={labelCell}>
+                        {row.label}
+                      </th>
+                      {paidTiers.map((tier) => (
+                        <td key={tier.id} className={valueCell}>
+                          <Value value={row.values[tier.id]} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </div>
+
+        <ul className="mx-auto mt-6 flex max-w-5xl flex-col gap-2 text-sm text-muted-foreground md:flex-row md:flex-wrap md:justify-center md:gap-x-6">
+          {sponsorNotes.map((note) => (
+            <li key={note} className="flex items-start gap-2">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-land-navy" aria-hidden="true" />
+              {note}
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-10 text-center">
-          <a
-            href="/contacto"
-            className="inline-flex items-center justify-center px-16 py-3 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-all"
+        {communityTier && (
+          <section
+            aria-labelledby="community-tier"
+            className="reveal toy mx-auto mt-12 flex max-w-5xl flex-col items-center gap-6 bg-[#FFF6E5] p-6 text-center md:flex-row md:text-left"
           >
-            Contactar
-          </a>
-        </div>
+            <p className="text-5xl" aria-hidden="true">
+              {communityTier.emoji}
+            </p>
+            <div className="flex-1">
+              <h2 id="community-tier" className="text-2xl font-extrabold">
+                {communityTier.name}
+              </h2>
+              <p className="font-display text-lg font-bold text-land-red">{communityTier.slots} espacios</p>
+              <p className="text-muted-foreground">{communityTier.benefits.join(" · ")}. Escríbenos para conversar.</p>
+            </div>
+            <SponsorCta className="btn-block btn-sm" />
+          </section>
+        )}
       </div>
-    </div>
+    </main>
     <Footer />
   </div>
 );

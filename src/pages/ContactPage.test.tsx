@@ -32,10 +32,19 @@ describe("ContactPage", () => {
     sendContactFormMock.mockReset();
   });
 
+  it("preselects a known subject from the query string and ignores unknown ones", () => {
+    const { unmount } = renderWithRouter(<ContactPage />, { route: "/contacto?asunto=Patrocinio" });
+    expect(screen.getByRole("combobox", { name: /Asunto/i })).toHaveValue("Patrocinio");
+    unmount();
+
+    renderWithRouter(<ContactPage />, { route: "/contacto?asunto=Otra" });
+    expect(screen.getByRole("combobox", { name: /Asunto/i })).toHaveValue("");
+  });
+
   it("renders content, contact fallback mail and honeypot", () => {
     const { container } = renderWithRouter(<ContactPage />, { route: "/contacto" });
 
-    expect(screen.getByRole("heading", { name: /Comunícate con el/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Habla con el/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "santiago@devopsdays.org" })).toHaveAttribute(
       "href",
       "mailto:santiago@devopsdays.org",
