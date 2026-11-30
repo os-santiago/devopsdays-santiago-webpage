@@ -57,8 +57,7 @@ export const event2027 = {
   cfpUrl: "https://sessionize.com/devopsdays-santiago-2027",
   cfpOpens: "1 de enero de 2027",
   cfpCloses: "1 de agosto de 2027",
-  /** Sponsor sign-up. Internal paths render as router links; swap for an external form URL when it exists. */
-  sponsorFormUrl: "/contacto?asunto=Patrocinio",
+  sponsorFormUrl: "https://forms.gle/b58MiLyR97bMLwM47",
   recapVideoId: "a69mWcLuZEs",
   youtubeChannel: "https://www.youtube.com/@DevOpsDaysSantiago",
   instagram: "https://www.instagram.com/devopsdayssantiago",

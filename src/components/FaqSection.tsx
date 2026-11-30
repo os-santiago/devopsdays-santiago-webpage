@@ -57,7 +57,11 @@ const getFaqs = (): { q: string; a: ReactNode }[] => [
         <Link to="/patrocinio" className="font-bold underline">
           niveles de patrocinio
         </Link>{" "}
-        y escríbenos.
+        y postula en el{" "}
+        <a href={event2027.sponsorFormUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+          formulario de patrocinio
+        </a>
+        .
       </>
     ),
   },

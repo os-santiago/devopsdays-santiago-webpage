@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { sponsorTiers } from "@/data/event";
+import { event2027, sponsorTiers } from "@/data/event";
 
 const slotSize: Record<string, string> = {
   platinum: "h-28 w-40 text-sm sm:h-32 sm:w-56",
@@ -33,13 +32,15 @@ const SponsorsSection = () => {
               <ul className="flex flex-wrap justify-center gap-4">
                 {Array.from({ length: tier.slots }, (_, i) => (
                   <li key={i}>
-                    <Link
-                      to="/patrocinio"
+                    <a
+                      href={event2027.sponsorFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`${slotSize[tier.id]} flex flex-col items-center justify-center gap-1 rounded-2xl px-2 text-center border-[3px] border-dashed border-land-navy/40 bg-card/70 font-bold text-muted-foreground transition hover:-translate-y-1 hover:border-land-navy hover:text-land-navy`}
                     >
                       <span aria-hidden="true" className="font-display text-2xl">{"{ }"}</span>
                       Espacio disponible
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -48,9 +49,9 @@ const SponsorsSection = () => {
         </div>
 
         <div className="mt-12 text-center">
-          <Link to="/patrocinio" className="btn-block">
+          <a href={event2027.sponsorFormUrl} target="_blank" rel="noopener noreferrer" className="btn-block">
             Conviértete en Patrocinador
-          </Link>
+          </a>
         </div>
       </div>
     </section>

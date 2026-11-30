@@ -20,7 +20,7 @@ Todo vive en `event2027`, `sponsorTiers`, `sponsorBenefitGroups` y `sponsorNotes
 - **Entradas: gratuitas, por postulación, 700 cupos.** El equipo organizador aprueba a quién se le da entrada. **Mientras el proceso no esté definido, `ticketsVisible: false` oculta el CTA de entradas del navbar y la sección de entradas de la portada.** El hero ya no muestra la entrada gratis.
 - **CFP:** abre el **1 de enero de 2027** y cierra el **1 de agosto de 2027** (`cfpOpens`, `cfpCloses`). Se postula en Sessionize (`cfpUrl`).
 - **Patrocinio:** 3 Platinum, 6 Gold, 4 Silver y 6 "Comunidades y Training". Aún no hay sponsors confirmados. `/patrocinio` muestra la tabla comparativa de Platinum, Gold y Silver (precio regular, Early Bird y beneficios, en CLP) generada desde `sponsorTiers` y `sponsorBenefitGroups`. "Comunidades y Training" no tiene precio publicado y aparece como tarjeta aparte.
-- **"Quiero ser sponsor"** (`SponsorCta`) lleva a `sponsorFormUrl`. Hoy es `/contacto?asunto=Patrocinio`, que preselecciona el asunto. Cuando exista un formulario externo de registro, cambia solo esa URL: las URLs externas abren en otra pestaña.
+- Los enlaces para solicitar patrocinio abren el formulario **Call For Sponsors** en otra pestaña. Su URL se configura en `sponsorFormUrl`.
 - **Video resumen 2026:** YouTube `a69mWcLuZEs`. Canal: https://www.youtube.com/@DevOpsDaysSantiago
 
 ### Cambiar de estado (una línea en `event2027`)
@@ -125,5 +125,5 @@ En las preguntas frecuentes, **no inventes respuestas**. Lo no confirmado dice "
 
 - Respuestas a las preguntas frecuentes: quién puede postular, lista de espera, idioma y comida.
 - Cómo será el proceso de entradas (por eso están ocultas), y las URLs del formulario de postulación y de las bases.
-- URL del formulario de registro de sponsors y el valor de "Comunidades y Training".
+- Valor de "Comunidades y Training".
 - Confirmar si los correos de "Avísame" pueden seguir llegando al buzón de contacto.

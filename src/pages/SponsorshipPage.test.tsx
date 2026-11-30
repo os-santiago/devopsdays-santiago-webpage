@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { screen, within } from "@testing-library/react";
 import SponsorshipPage from "@/pages/SponsorshipPage";
+import { event2027 } from "@/data/event";
 import { renderWithRouter } from "@/test/test-utils";
 
 const row = (label: string, index = 0) => screen.getAllByRole("row", { name: new RegExp(`^${label}`) })[index];
@@ -51,6 +52,6 @@ describe("SponsorshipPage", () => {
 
     const ctas = screen.getAllByRole("link", { name: /Quiero ser sponsor/ });
     expect(ctas).toHaveLength(2);
-    ctas.forEach((link) => expect(link).toHaveAttribute("href", "/contacto?asunto=Patrocinio"));
+    ctas.forEach((link) => expect(link).toHaveAttribute("href", event2027.sponsorFormUrl));
   });
 });

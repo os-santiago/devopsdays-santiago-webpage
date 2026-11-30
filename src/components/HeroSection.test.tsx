@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import HeroSection from "@/components/HeroSection";
+import { event2027 } from "@/data/event";
 import { renderWithRouter } from "@/test/test-utils";
 
 describe("HeroSection", () => {
@@ -19,7 +20,7 @@ describe("HeroSection", () => {
     const user = userEvent.setup();
     renderWithRouter(<HeroSection />);
 
-    expect(screen.getByRole("link", { name: /Quiero ser sponsor/ })).toHaveAttribute("href", "/contacto?asunto=Patrocinio");
+    expect(screen.getByRole("link", { name: /Quiero ser sponsor/ })).toHaveAttribute("href", event2027.sponsorFormUrl);
     expect(screen.getByRole("button", { name: /Avísame cuando se abra el CFP/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /postulaciones/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Agregar a mi calendario/ })).toHaveAttribute(
