@@ -1,10 +1,11 @@
 import { Lock, Send } from "lucide-react";
 import { Instagram, Linkedin } from "@/components/BrandIcons";
+import NotifyDialog from "@/components/NotifyDialog";
 import { event2027, type Status } from "@/data/event";
 import braces from "@/assets/2027/svg/block-braces.svg";
 
 const copy: Record<Status, string> = {
-  soon: "Muy pronto anunciaremos la apertura del CFP. Síguenos en redes para enterarte primero.",
+  soon: `El CFP abre el ${event2027.cfpOpens} y cierra el ${event2027.cfpCloses}. Déjanos tu correo o síguenos en redes para enterarte primero.`,
   open: "¡El CFP está abierto! Postula tu charla, Ignite o taller y sé parte del programa.",
   closed: "El CFP 2027 ya cerró. ¡Gracias a todas las personas que postularon!",
 };
@@ -38,6 +39,7 @@ const CFPSection = ({ status = event2027.cfp }: { status?: Status }) => (
           )}
           {status === "soon" && (
             <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+              <NotifyDialog topic="cfp" className="btn-block btn-sm" />
               <a href={event2027.instagram} target="_blank" rel="noopener noreferrer" className="btn-block btn-cloud btn-sm">
                 <Instagram size={16} /> Instagram
               </a>

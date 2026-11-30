@@ -5,21 +5,23 @@ import HeroSection from "@/components/HeroSection";
 import { renderWithRouter } from "@/test/test-utils";
 
 describe("HeroSection", () => {
-  it("renders the 2027 event details and the free-ticket hook", () => {
+  it("renders the 2027 event details without the ticket hook", () => {
     renderWithRouter(<HeroSection />);
 
     expect(screen.getByRole("heading", { level: 1, name: /DevOpsDays Santiago 2027/ })).toBeInTheDocument();
     expect(screen.getByText("Viernes 3 de septiembre, 2027")).toBeInTheDocument();
     expect(screen.getByText("8:00 – 18:00")).toBeInTheDocument();
-    expect(screen.getByText(/Entrada gratuita · 700 cupos por postulación/)).toBeInTheDocument();
+    expect(screen.queryByText(/Entrada gratuita/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Centro de Extensión UC" })).toHaveAttribute("target", "_blank");
   });
 
-  it("offers notify, calendar and teaser actions", async () => {
+  it("offers sponsor, CFP notify, calendar and teaser actions", async () => {
     const user = userEvent.setup();
     renderWithRouter(<HeroSection />);
 
-    expect(screen.getByRole("button", { name: /Avísame cuando abran las postulaciones/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Quiero ser sponsor/ })).toHaveAttribute("href", "/contacto?asunto=Patrocinio");
+    expect(screen.getByRole("button", { name: /Avísame cuando se abra el CFP/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /postulaciones/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Agregar a mi calendario/ })).toHaveAttribute(
       "href",
       "/devopsdays-santiago-2027.ics",

@@ -1,7 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import Index from "@/pages/Index";
 import { renderWithRouter } from "@/test/test-utils";
+import { event2027 } from "@/data/event";
+
+afterEach(() => {
+  event2027.ticketsVisible = false;
+});
 
 describe("Index", () => {
   it("renders the home sections in promotional order", () => {
@@ -12,7 +17,6 @@ describe("Index", () => {
       /Mundo Santiago/,
       /Revive la Misión 2026/,
       /Cómo se juega/,
-      /Desbloquea tu entrada gratis/,
       /Inserta tu charla/,
       /Sé aliado de DevOpsDays Land/,
       /Preguntas frecuentes/,
@@ -21,6 +25,14 @@ describe("Index", () => {
     order.slice(1).forEach((heading, i) =>
       expect(order[i].compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy(),
     );
+    expect(screen.queryByRole("heading", { name: /Desbloquea tu entrada gratis/ })).not.toBeInTheDocument();
+  });
+
+  it("brings the tickets section back when tickets are made visible", () => {
+    event2027.ticketsVisible = true;
+    renderWithRouter(<Index />);
+
+    expect(screen.getByRole("heading", { name: /Desbloquea tu entrada gratis/ })).toBeInTheDocument();
   });
 
   it("embeds the 2026 recap without tracking cookies and links to the channel", () => {

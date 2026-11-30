@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import { type FormEvent, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Send, Mail, User, MessageSquare } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,12 +18,17 @@ import {
 
 const contactFields: ContactField[] = ["name", "email", "subject", "message"];
 
+/** `/contacto?asunto=Patrocinio` preselects a known subject; unknown values are ignored. */
+const subjectFromQuery = (value: string | null) =>
+  contactSubjectOptions.find((option) => option === value) ?? "";
+
 const ContactPage = () => {
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState<ContactForm>({
     name: "",
     email: "",
-    subject: "",
+    subject: subjectFromQuery(searchParams.get("asunto")),
     message: "",
     website: "",
   });

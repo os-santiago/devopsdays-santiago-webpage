@@ -40,6 +40,26 @@ describe("NotifyDialog", () => {
     });
   });
 
+  it("subscribes to the CFP opening with its own subject and copy", async () => {
+    sendContactForm.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    const user = userEvent.setup();
+    render(<NotifyDialog topic="cfp" />);
+
+    await user.click(screen.getByRole("button", { name: /Avísame cuando se abra el CFP/ }));
+    expect(screen.getByText(/El Call for Papers abre el 1 de enero de 2027/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Nombre"), "Grace Hopper");
+    await user.type(screen.getByLabelText("Email"), "grace@example.com");
+    await user.click(screen.getByRole("button", { name: "Quiero que me avisen" }));
+
+    await waitFor(() => expect(sendContactForm).toHaveBeenCalled());
+    expect(sendContactForm).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "Avísame 2027 – Apertura CFP", message: expect.stringContaining("Call for Papers") }),
+    );
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith({ title: "¡Listo! 🪙", description: "Te avisaremos apenas se abra el CFP." }),
+    );
+  });
+
   it("keeps the dialog open and reports server errors", async () => {
     sendContactForm.mockResolvedValue({ ok: false, json: async () => ({ error: "rate_limited" }) });
     const user = userEvent.setup();

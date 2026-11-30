@@ -12,7 +12,8 @@ describe("CFPSection", () => {
     render(<CFPSection />);
 
     expect(screen.getByRole("heading", { name: "Inserta tu charla" })).toBeInTheDocument();
-    expect(screen.getByText(/Muy pronto anunciaremos la apertura del CFP/)).toBeInTheDocument();
+    expect(screen.getByText(/El CFP abre el 1 de enero de 2027 y cierra el 1 de agosto de 2027/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Avísame cuando se abra el CFP" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/devopsdayssantiago");
     expect(screen.getByRole("link", { name: /LinkedIn/ })).toBeInTheDocument();
   });

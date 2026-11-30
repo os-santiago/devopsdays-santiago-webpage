@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Lock, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import TicketCta from "@/components/TicketCta";
-import { agendaItems, speakers } from "@/data/event";
+import { agendaItems, event2027, speakers } from "@/data/event";
 import badge from "@/assets/2027/badge-128.webp";
 import mascot from "@/assets/2027/mascot-480.webp";
 
@@ -46,9 +46,11 @@ const Navbar = () => {
           {navItems.map((item) => (
             <NavItem key={item.path} item={item} active={location.pathname === item.path} />
           ))}
-          <div className="ml-3">
-            <TicketCta compact />
-          </div>
+          {event2027.ticketsVisible && (
+            <div className="ml-3">
+              <TicketCta compact />
+            </div>
+          )}
         </div>
 
         <button
@@ -84,9 +86,11 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                 />
               ))}
-              <div className="pt-2">
-                <TicketCta compact />
-              </div>
+              {event2027.ticketsVisible && (
+                <div className="pt-2">
+                  <TicketCta compact />
+                </div>
+              )}
             </div>
           </motion.div>
         )}

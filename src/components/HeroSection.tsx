@@ -7,7 +7,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import TicketCta from "@/components/TicketCta";
+import CfpCta from "@/components/CfpCta";
+import SponsorCta from "@/components/SponsorCta";
 import { event2027 } from "@/data/event";
 import scene640 from "@/assets/2027/scene-640.webp";
 import scene1024 from "@/assets/2027/scene-1024.webp";
@@ -100,12 +101,9 @@ const HeroSection = () => (
         </div>
 
         <div>
-          <p className="toy mb-6 flex items-center gap-2 bg-land-coin px-4 py-2 font-display text-lg font-extrabold">
-            🎟️ Entrada gratuita · {event2027.seats} cupos por postulación
-          </p>
-
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:flex-col">
-            <TicketCta />
+            <SponsorCta />
+            <CfpCta />
             <a href="/devopsdays-santiago-2027.ics" download className="btn-block btn-cloud">
               <CalendarPlus className="h-5 w-5" aria-hidden="true" />
               Agregar a mi calendario

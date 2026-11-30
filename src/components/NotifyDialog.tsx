@@ -4,12 +4,46 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { useToast } from "@/hooks/use-toast";
 import { sendContactForm } from "@/lib/contact-api";
 import { submitContactForm } from "@/pages/contact-form";
+import { event2027 } from "@/data/event";
 
 const empty = { name: "", email: "", website: "" };
 
+export type NotifyTopic = "tickets" | "cfp";
+
+const topics: Record<
+  NotifyTopic,
+  { label: string; title: string; description: string; subject: string; message: string; success: string }
+> = {
+  tickets: {
+    label: "Avísame cuando abran las postulaciones",
+    title: "Avísame cuando abran 🔔",
+    description: "Las entradas son gratuitas y por postulación. Déjanos tu correo y te avisamos apenas abramos el proceso.",
+    subject: "Avísame 2027 – Postulación entradas",
+    message: "Quiero que me avisen cuando abran las postulaciones a entradas de DevOpsDays Santiago 2027.",
+    success: "Te avisaremos apenas abramos las postulaciones.",
+  },
+  cfp: {
+    label: "Avísame cuando se abra el CFP",
+    title: "Avísame cuando se abra el CFP 🔔",
+    description: `El Call for Papers abre el ${event2027.cfpOpens}. Déjanos tu correo y te avisamos apenas abra.`,
+    subject: "Avísame 2027 – Apertura CFP",
+    message: "Quiero que me avisen cuando se abra el Call for Papers de DevOpsDays Santiago 2027.",
+    success: "Te avisaremos apenas se abra el CFP.",
+  },
+};
+
 // ponytail: each sign-up lands as an email in the organizers' inbox, not a list.
 // Swap sendContactForm for a Google Form / mailing-list endpoint if volume grows.
-const NotifyDialog = ({ children, className = "btn-block" }: { children?: ReactNode; className?: string }) => {
+const NotifyDialog = ({
+  children,
+  className = "btn-block",
+  topic = "tickets",
+}: {
+  children?: ReactNode;
+  className?: string;
+  topic?: NotifyTopic;
+}) => {
+  const copy = topics[topic];
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(empty);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,8 +54,8 @@ const NotifyDialog = ({ children, className = "btn-block" }: { children?: ReactN
     return submitContactForm({
       form: {
         ...form,
-        subject: "Avísame 2027 – Postulación entradas",
-        message: "Quiero que me avisen cuando abran las postulaciones a entradas de DevOpsDays Santiago 2027.",
+        subject: copy.subject,
+        message: copy.message,
       },
       isSubmitting,
       setIsSubmitting,
@@ -31,7 +65,7 @@ const NotifyDialog = ({ children, className = "btn-block" }: { children?: ReactN
         setForm(empty);
         setOpen(false);
       },
-      successToast: { title: "¡Listo! 🪙", description: "Te avisaremos apenas abramos las postulaciones." },
+      successToast: { title: "¡Listo! 🪙", description: copy.success },
     });
   };
 
@@ -42,17 +76,15 @@ const NotifyDialog = ({ children, className = "btn-block" }: { children?: ReactN
           {children ?? (
             <>
               <BellRing className="h-5 w-5" aria-hidden="true" />
-              Avísame cuando abran las postulaciones
+              {copy.label}
             </>
           )}
         </button>
       </DialogTrigger>
       <DialogContent className="toy sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">Avísame cuando abran 🔔</DialogTitle>
-          <DialogDescription>
-            Las entradas son gratuitas y por postulación. Déjanos tu correo y te avisamos apenas abramos el proceso.
-          </DialogDescription>
+          <DialogTitle className="font-display text-2xl">{copy.title}</DialogTitle>
+          <DialogDescription>{copy.description}</DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block text-sm font-semibold">

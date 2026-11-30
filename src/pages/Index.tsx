@@ -9,6 +9,7 @@ import CFPSection from "@/components/CFPSection";
 import SponsorsSection from "@/components/SponsorsSection";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
+import { event2027 } from "@/data/event";
 
 const Index = () => (
   <div className="min-h-screen bg-background">
@@ -19,7 +20,7 @@ const Index = () => (
       <EventInfoSection />
       <RecapSection />
       <FormatSection />
-      <TicketsSection />
+      {event2027.ticketsVisible && <TicketsSection />}
       <CFPSection />
       <SponsorsSection />
       <FaqSection />
