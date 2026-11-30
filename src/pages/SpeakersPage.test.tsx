@@ -57,6 +57,15 @@ describe("SpeakersContent", () => {
     expect(dialog.getByRole("link")).toHaveAttribute("target", "_blank");
   });
 
+  it("shows the upcoming announcement when no accepted speaker has a session", () => {
+    render(<SpeakersContent speakerList={speakerList} sessions={sessions.slice(0, 2)} />);
+
+    const category = within(screen.getByRole("region", { name: "Nuestros Speakers" }));
+    expect(category.getByText(/Próximamente anunciaremos/)).toBeInTheDocument();
+    expect(category.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Grace/ })).toBeInTheDocument();
+  });
+
   it("falls back when an external speaker photo fails", () => {
     render(<SpeakersContent speakerList={speakerList} sessions={sessions} />);
 

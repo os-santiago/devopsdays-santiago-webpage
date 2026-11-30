@@ -11,7 +11,7 @@ const LockedLevel = ({ title, children }: { title: string; children: React.React
       </p>
       <h2 className="mb-3 text-3xl font-extrabold">{title}</h2>
       <p className="mb-6 text-muted-foreground">{children}</p>
-      <NotifyDialog className="btn-block btn-coin">🔔 Avísame cuando se desbloquee</NotifyDialog>
+      <NotifyDialog topic="locked-level" className="btn-block btn-coin" />
     </div>
   </div>
 );

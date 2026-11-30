@@ -35,7 +35,7 @@ Todo vive en `event2027`, `sponsorTiers`, `sponsorBenefitGroups` y `sponsorNotes
 | Hay agenda o speakers | Llena `agendaItems` / `speakers` | Desaparecen los 🔒 del menú y el estado "Nivel bloqueado" |
 | Se confirma un sponsor | Aún no existe ese camino. Agrega logos a `sponsorTiers` y renderízalos antes de los espacios vacíos en `SponsorsSection` | — |
 
-Mientras un estado sea `"soon"`, el CTA es **"Avísame"** (`NotifyDialog`, con `topic="tickets"` o `topic="cfp"`). Envía el correo con el `contact.php` existente, con el asunto "Avísame 2027 – Postulación entradas" o "Avísame 2027 – Apertura CFP", así que cada inscripción llega como un correo al buzón de contacto y no a una lista. Si el volumen crece, migra a un formulario o una lista de correo.
+Mientras un estado sea `"soon"`, el CTA es **"Avísame"** (`NotifyDialog`, con `topic="tickets"` o `topic="cfp"`). Envía el correo con el `contact.php` existente, con el asunto "Avísame 2027 – Postulación entradas" o "Avísame 2027 – Apertura CFP", así que cada inscripción llega como un correo al buzón de contacto y no a una lista. Los niveles bloqueados usan `topic="locked-level"` con el asunto "Avísame 2027 – Desbloqueo de nivel". Si el volumen crece, migra a un formulario o una lista de correo.
 
 ## Reglas de copyright (obligatorias)
 

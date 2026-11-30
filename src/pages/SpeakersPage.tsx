@@ -127,6 +127,10 @@ export const SpeakersContent = ({ speakerList, sessions }: { speakerList: Speake
       const categorySpeakers = speakerList.filter(
         (speaker) => speaker.category === section.category && (speaker.category !== "keynote" || Boolean(speaker.banner)),
       );
+      const cards = categorySpeakers.flatMap((speaker) => {
+        const speakerSessions = sessions.filter((item) => item.speakerIds?.includes(speaker.id));
+        return speakerSessions.length ? [<SpeakerCard key={speaker.id} speaker={speaker} sessions={speakerSessions} />] : [];
+      });
 
       return (
         <section key={section.category} aria-labelledby={`${section.category}-title`}>
@@ -134,12 +138,9 @@ export const SpeakersContent = ({ speakerList, sessions }: { speakerList: Speake
             <h2 id={`${section.category}-title`} className="text-3xl font-extrabold md:text-4xl">{section.title}</h2>
             <p className="mt-3 text-muted-foreground">{section.description}</p>
           </div>
-          {categorySpeakers.length ? (
+          {cards.length ? (
             <div className={section.category === "keynote" ? "mx-auto grid max-w-7xl grid-cols-1 gap-6 min-[900px]:grid-cols-2" : "flex flex-wrap justify-center gap-6"}>
-              {categorySpeakers.map((speaker) => {
-                const speakerSessions = sessions.filter((item) => item.speakerIds?.includes(speaker.id));
-                return speakerSessions.length ? <SpeakerCard key={speaker.id} speaker={speaker} sessions={speakerSessions} /> : null;
-              })}
+              {cards}
             </div>
           ) : (
             <p className="text-center text-sm text-muted-foreground">Próximamente anunciaremos a quienes participarán en esta categoría.</p>

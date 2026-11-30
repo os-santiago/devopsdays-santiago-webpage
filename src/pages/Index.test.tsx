@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import Index from "@/pages/Index";
 import { renderWithRouter } from "@/test/test-utils";
 import { event2027 } from "@/data/event";
 
+const originalCfp = event2027.cfp;
+
 afterEach(() => {
+  event2027.cfp = originalCfp;
   event2027.ticketsVisible = false;
 });
 
@@ -54,5 +57,22 @@ describe("Index", () => {
     expect(screen.getByText("¿La entrada es realmente gratis?")).toBeInTheDocument();
     expect(screen.getAllByText("Pronto lo confirmaremos.").length).toBeGreaterThanOrEqual(4);
     expect(screen.getByRole("link", { name: "niveles de patrocinio" })).toHaveAttribute("href", "/patrocinio");
+  });
+
+  it.each(["open", "soon", "closed"] as const)("shows the talk FAQ for CFP status %s", (status) => {
+    event2027.cfp = status;
+    renderWithRouter(<Index />);
+
+    const question = screen.getByText("¿Cómo puedo dar una charla?");
+    fireEvent.click(question);
+    const answer = within(question.closest("details")!);
+
+    if (status === "open") {
+      expect(answer.getByText(/El Call for Papers está abierto/)).toBeVisible();
+      expect(answer.getByRole("link", { name: "Postula tu charla" })).toHaveAttribute("href", event2027.cfpUrl);
+    } else {
+      expect(answer.getByText(/Muy pronto anunciaremos su apertura/)).toBeVisible();
+      expect(answer.getByRole("link", { name: "Call for Papers" })).toHaveAttribute("href", "#cfp");
+    }
   });
 });
