@@ -4,7 +4,7 @@ import { event2027 } from "@/data/event";
 
 const SOON = "Pronto lo confirmaremos.";
 
-const faqs: { q: string; a: ReactNode }[] = [
+const getFaqs = (): { q: string; a: ReactNode }[] => [
   {
     q: "¿La entrada es realmente gratis?",
     a: `Sí. Este año las entradas son gratuitas, pero hay ${event2027.seats} cupos y se asignan por postulación.`,
@@ -31,7 +31,15 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "¿Cómo puedo dar una charla?",
-    a: (
+    a: event2027.cfp === "open" ? (
+      <>
+        El Call for Papers está abierto.{" "}
+        <a href={event2027.cfpUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+          Postula tu charla
+        </a>
+        .
+      </>
+    ) : (
       <>
         A través del{" "}
         <a href="#cfp" className="font-bold underline">
@@ -62,7 +70,7 @@ const FaqSection = () => (
         Preguntas frecuentes
       </h2>
       <div className="space-y-4">
-        {faqs.map((faq) => (
+        {getFaqs().map((faq) => (
           <details key={faq.q} className="reveal toy group bg-card px-6 py-4 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-bold">
               {faq.q}

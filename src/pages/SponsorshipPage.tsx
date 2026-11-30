@@ -46,7 +46,7 @@ const Value = ({ value }: { value: BenefitValue }) => {
 };
 
 const rowClass = "border-t border-land-navy/10 odd:bg-white even:bg-land-sky/5";
-const labelCell = "sticky left-0 bg-inherit px-4 py-2.5 text-left font-semibold";
+const labelCell = "sticky left-0 bg-white px-4 py-2.5 text-left font-semibold";
 const valueCell = "px-4 py-2.5 text-center font-semibold";
 
 const SponsorshipPage = () => (
@@ -103,8 +103,8 @@ const SponsorshipPage = () => (
                     </td>
                   ))}
                 </tr>
-                <tr className="border-t border-land-navy/10 bg-land-coin/50">
-                  <th scope="row" className="sticky left-0 bg-inherit px-4 py-3 text-left font-display text-lg font-extrabold">
+                <tr className="border-t border-land-navy/10 bg-[#ffe8b0]">
+                  <th scope="row" className="sticky left-0 bg-[#ffe8b0] px-4 py-3 text-left font-display text-lg font-extrabold">
                     Early Bird
                   </th>
                   {paidTiers.map((tier) => (

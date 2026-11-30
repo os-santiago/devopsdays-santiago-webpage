@@ -8,7 +8,7 @@ import { event2027 } from "@/data/event";
 
 const empty = { name: "", email: "", website: "" };
 
-export type NotifyTopic = "tickets" | "cfp";
+export type NotifyTopic = "tickets" | "cfp" | "locked-level";
 
 const topics: Record<
   NotifyTopic,
@@ -21,6 +21,14 @@ const topics: Record<
     subject: "Avísame 2027 – Postulación entradas",
     message: "Quiero que me avisen cuando abran las postulaciones a entradas de DevOpsDays Santiago 2027.",
     success: "Te avisaremos apenas abramos las postulaciones.",
+  },
+  "locked-level": {
+    label: "Avísame cuando se desbloquee",
+    title: "Avísame cuando se desbloquee 🔔",
+    description: "Déjanos tu correo y te avisaremos cuando este nivel se desbloquee.",
+    subject: "Avísame 2027 – Desbloqueo de nivel",
+    message: "Quiero que me avisen cuando se desbloquee este nivel de DevOpsDays Santiago 2027.",
+    success: "Te avisaremos cuando se desbloquee este nivel.",
   },
   cfp: {
     label: "Avísame cuando se abra el CFP",
@@ -93,6 +101,7 @@ const NotifyDialog = ({
               required
               minLength={3}
               maxLength={100}
+              disabled={isSubmitting}
               autoComplete="name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -104,6 +113,7 @@ const NotifyDialog = ({
             <input
               required
               type="email"
+              disabled={isSubmitting}
               autoComplete="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
