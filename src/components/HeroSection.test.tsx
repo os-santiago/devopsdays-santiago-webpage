@@ -31,7 +31,7 @@ describe("HeroSection", () => {
     await user.click(screen.getByRole("button", { name: /Ver teaser/ }));
     const video = document.querySelector("video");
     expect(video).toHaveAttribute("poster", "/teaser-poster.jpg");
-    expect(video?.querySelector("source")).toHaveAttribute("src", "/teaser-2027.mp4");
+    expect(video?.querySelector("source")).toHaveAttribute("src", "/teaser-2027.mov");
   });
 
   it("opens the directions dialog with the map", async () => {

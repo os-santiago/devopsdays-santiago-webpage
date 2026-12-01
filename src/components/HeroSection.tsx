@@ -128,7 +128,7 @@ const HeroSection = () => (
                   poster="/teaser-poster.jpg"
                   className="block w-full bg-black"
                 >
-                  <source src="/teaser-2027.mp4" type="video/mp4" />
+                  <source src="/teaser-2027.mov" type="video/mp4" />
                 </video>
               </DialogContent>
             </Dialog>
