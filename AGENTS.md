@@ -110,7 +110,7 @@ En las preguntas frecuentes, **no inventes respuestas**. Lo no confirmado dice "
 - **Fuentes:** `design/2027/` (`scene-hero.jpg`, `mascot-thumbsup.jpg`, `logo-land.jpg`, `badge-2027.jpg`). Son copias comprimidas, suficientes para la web. Los originales en alta resolución y con capas los guarda el diseñador. **No edites estas fuentes a mano:** reemplázalas cuando llegue una versión mejor. Las versiones web están en `src/assets/2027/`:
   - **WebP a varios tamaños:** `scene-*` (hero), `mascot-*` y `logo-land-*` con fondo recortado, y `badge-*`.
   - **SVG dibujados a mano:** `svg/` contiene `block-braces`, `block-gear`, `coin` y `cloud`.
-- En `public/`: `og-2027.jpg` (1200×630), `teaser-poster.jpg`, `favicon.png`, `apple-touch-icon.png` y `teaser-2027.mp4`. El video vive solo ahí, no tiene copia en `design/`.
+- En `public/`: `og-2027.jpg` (1200×630), `teaser-poster.jpg`, `favicon.png`, `apple-touch-icon.png` y `teaser-2027.mp4`. El video original se conserva en `design/2027/teaser-2027.mov` con Git LFS.
 - **Regenerar** cuando el diseñador mande versiones nuevas: `python -I scripts/assets/build_2027_assets.py design/2027 src/assets/2027 public`. Necesita Pillow en un venv temporal; no lo agregues al proyecto. `cwebp` no es necesario.
 - Pendiente del diseñador: la mascota en alta resolución o en SVG con transparencia, y la escena del hero separada en capas para hacer parallax real.
 
