@@ -55,7 +55,7 @@ const HeroSection = () => (
     </div>
 
     {/* Start panel */}
-    <div className="container relative z-10 mx-auto -mt-10 px-4 pb-16 sm:-mt-20 lg:-mt-24">
+    <div className="container relative z-10 mx-auto -mt-10 px-4 pb-16 sm:-mt-20 lg:-mt-1">
       <div className="toy relative mx-auto grid max-w-6xl gap-8 bg-card p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <img
           src={coin}
