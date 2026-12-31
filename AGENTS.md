@@ -74,7 +74,7 @@ El tema está inspirado en juegos de plataformas, **sin referencias directas a N
 
 ## Estructura de la portada (orden promocional, no lo cambies sin motivo)
 
-1. Hero, con "Quiero ser sponsor" y "Avísame cuando se abra el CFP" arriba del pliegue en 1440×900
+1. Hero, con "Quiero ser sponsor" y "Postula tu charla" arriba del pliegue en 1440×900
 2. Cuenta regresiva
 3. Mundo Santiago
 4. Revive 2026, la única sección de video, con `youtube-nocookie` y `loading="lazy"`
