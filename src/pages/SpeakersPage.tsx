@@ -11,7 +11,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { agendaItems, event2027, speakers, type AgendaItem, type Speaker, type SpeakerCategory } from "@/data/event";
+import { agendaItems, event2027, speakers, type AgendaItem, type Speaker, type SpeakerCategory, type Status } from "@/data/event";
+
+const lockedMessages: Record<Status, string> = {
+  soon: "Primero abriremos el Call for Papers y luego anunciaremos a keynotes y speakers. ¡Atento a este nivel!",
+  open: "El Call for Papers está abierto. Pronto anunciaremos a keynotes y speakers. ¡Atento a este nivel!",
+  closed: "El Call for Papers ya cerró. Pronto anunciaremos a keynotes y speakers. ¡Atento a este nivel!",
+};
 
 const sections: { category: SpeakerCategory; title: string; description: string }[] = [
   {
@@ -160,7 +166,7 @@ const SpeakersPage = ({ speakerList = speakers, sessions = agendaItems }: { spea
       </PageHeader>
       {speakerList.length === 0 ? (
         <LockedLevel title="Los jugadores aún no se revelan">
-          Primero abriremos el Call for Papers y luego anunciaremos a keynotes y speakers. ¡Atento a este nivel!
+          {lockedMessages[event2027.cfp]}
         </LockedLevel>
       ) : (
         <SpeakersContent speakerList={speakerList} sessions={sessions} />
