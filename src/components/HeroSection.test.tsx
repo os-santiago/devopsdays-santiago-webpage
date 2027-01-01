@@ -16,12 +16,12 @@ describe("HeroSection", () => {
     expect(screen.getByRole("link", { name: "Centro de Extensión UC" })).toHaveAttribute("target", "_blank");
   });
 
-  it("offers sponsor, CFP notify, calendar and teaser actions", async () => {
+  it("offers sponsor, CFP submission, calendar and teaser actions", async () => {
     const user = userEvent.setup();
     renderWithRouter(<HeroSection />);
 
     expect(screen.getByRole("link", { name: /Quiero ser sponsor/ })).toHaveAttribute("href", event2027.sponsorFormUrl);
-    expect(screen.getByRole("button", { name: /Avísame cuando se abra el CFP/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Postula tu charla" })).toHaveAttribute("href", event2027.cfpUrl);
     expect(screen.queryByRole("button", { name: /postulaciones/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Agregar a mi calendario/ })).toHaveAttribute(
       "href",

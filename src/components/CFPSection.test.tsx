@@ -9,7 +9,7 @@ beforeAll(() => {
 
 describe("CFPSection", () => {
   it("announces the CFP is coming soon with links to follow along", () => {
-    render(<CFPSection />);
+    render(<CFPSection status="soon" />);
 
     expect(screen.getByRole("heading", { name: "Inserta tu charla" })).toBeInTheDocument();
     expect(screen.getByText(/El CFP abre el 1 de enero de 2027 y cierra el 1 de agosto de 2027/)).toBeInTheDocument();

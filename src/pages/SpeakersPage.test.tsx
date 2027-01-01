@@ -1,9 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import SpeakersPage, { SpeakersContent } from "@/pages/SpeakersPage";
 import { renderWithRouter } from "@/test/test-utils";
-import type { AgendaItem, Speaker } from "@/data/event";
+import { event2027, type AgendaItem, type Speaker } from "@/data/event";
+
+const originalCfp = event2027.cfp;
+
+afterEach(() => {
+  event2027.cfp = originalCfp;
+});
 
 const sessions: AgendaItem[] = [
   { id: "keynote-session", time: "09:00", title: "El futuro de DevOps", speakerIds: ["ada"], type: "keynote", room: "main", description: "Una mirada al futuro.", topics: ["Cultura"] },
@@ -99,5 +105,16 @@ describe("SpeakersContent", () => {
     renderWithRouter(<SpeakersPage speakerList={[]} />);
     expect(screen.getByRole("heading", { name: /Los jugadores aún no se revelan/ })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Keynotes" })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["soon", /Primero abriremos el Call for Papers/],
+    ["open", /El Call for Papers está abierto/],
+    ["closed", /El Call for Papers ya cerró/],
+  ] as const)("shows the %s CFP message when there are no speakers", (status, message) => {
+    event2027.cfp = status;
+    renderWithRouter(<SpeakersPage speakerList={[]} />);
+
+    expect(screen.getByText(message)).toBeInTheDocument();
   });
 });

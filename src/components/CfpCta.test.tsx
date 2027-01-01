@@ -4,7 +4,7 @@ import CfpCta from "@/components/CfpCta";
 
 describe("CfpCta", () => {
   it("offers a notification while the CFP is not open yet", () => {
-    render(<CfpCta />);
+    render(<CfpCta status="soon" />);
 
     expect(screen.getByRole("button", { name: /Avísame cuando se abra el CFP/ })).toBeInTheDocument();
   });
@@ -14,7 +14,7 @@ describe("CfpCta", () => {
 
     expect(screen.getByRole("link", { name: /Postula tu charla/ })).toHaveAttribute(
       "href",
-      "https://sessionize.com/devopsdays-santiago-2027",
+      "https://sessionize.com/devopsdays-santiago-2027/",
     );
   });
 
